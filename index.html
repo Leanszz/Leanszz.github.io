@@ -22,9 +22,9 @@ html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
 body{background:var(--bg);color:var(--green);font-family:var(--font);font-size:14px;line-height:1.65;overflow-x:hidden}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-@media(pointer:fine){body{cursor:none}.cursor-custom{display:block}}
 .cursor-custom{display:none;position:fixed;width:16px;height:16px;border:1px solid var(--green);pointer-events:none;z-index:10000}
 .cursor-custom::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:4px;height:4px;background:var(--green)}
+@media(pointer:fine){body{cursor:none}.cursor-custom{display:block}}
 .scanlines{position:fixed;inset:0;pointer-events:none;z-index:9998;background:repeating-linear-gradient(to bottom,transparent,transparent 2px,rgba(0,0,0,.14) 2px,rgba(0,0,0,.14) 4px)}
 .vignette{position:fixed;inset:0;pointer-events:none;z-index:9997;background:radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.8) 100%)}
 #matrix-canvas{position:fixed;inset:0;width:100%;height:100%;opacity:.05;pointer-events:none;z-index:0}
@@ -79,7 +79,7 @@ section{margin-bottom:3rem}
 .skill-table{width:100%;border-collapse:collapse;font-size:12.5px}
 .skill-table th{text-align:left;padding:.55rem 1rem;border-bottom:1px solid var(--border);background:var(--green-faint);font-weight:normal}
 .skill-table td{padding:.5rem 1rem;border-bottom:1px solid rgba(0,255,65,.06);color:var(--muted)}
-.skill-table td:first-child{color:#d8d8d8;width:55%}
+.skill-table td:first-child{color:#d8d8d8;width:46%}.skill-table td a{text-decoration:none}.skill-table td a:hover{text-decoration:underline}
 .skill-table tr:hover td{background:var(--green-faint)}
 .lvl{display:inline-flex;gap:3px;vertical-align:middle;margin-right:.6rem}
 .lvl i{width:14px;height:6px;border:1px solid rgba(0,255,65,.35)}
@@ -147,8 +147,10 @@ footer{border-top:1px solid var(--border);padding:1.25rem 0;display:flex;flex-wr
     <li><a href="#about">./sobre</a></li>
     <li><a href="#skills">./skills</a></li>
     <li><a href="#projects">./labs</a></li>
+    <li><a href="#ctf">./ctf</a></li>
     <li><a href="#experience">./experiencia</a></li>
     <li><a href="#education">./formacao</a></li>
+    <li><a href="#certs">./certificados</a></li>
     <li><a href="#contact">./contato</a></li>
   </ul>
   <div class="status-bar"><span class="dot"></span><span>SECURE MODE</span><span id="clock"></span></div>
@@ -171,6 +173,7 @@ footer{border-top:1px solid var(--border);padding:1.25rem 0;display:flex;flex-wr
         </div>
         <div class="cta-row">
           <a class="btn" href="#projects">Ver laboratórios</a>
+          <a class="btn" href="docs/curriculo-leandro-andrade.pdf" target="_blank" rel="noopener noreferrer">Baixar currículo (PDF)</a>
           <a class="btn alt" href="#contact">Falar comigo</a>
         </div>
       </div>
@@ -180,12 +183,12 @@ footer{border-top:1px solid var(--border);padding:1.25rem 0;display:flex;flex-wr
   <section id="about">
     <div class="cmd-header"><span class="hl-g">$</span><span class="cmd-text">cat sobre.md</span><span class="cmd-comment"># sobre mim</span></div>
     <div class="term-win"><div class="term-body">
-      <p class="out white">Atuei em <span class="hl-a">incidentes críticos</span>, <span class="hl-a">análise de causa raiz</span> e escalonamento estruturado conforme <span class="hl-c">ITIL e SLA</span>. Na <span class="hl-g">FIAP</span>, estudo monitoramento e detecção de ameaças (SOC, SIEM, IDS/IPS, EDR), threat intelligence com MISP, modelagem de ameaças (MITRE ATT&amp;CK, STRIDE, Cyber Kill Chain) e hardening.</p>
+      <p class="out white">Atuei em <span class="hl-a">incidentes críticos</span>, <span class="hl-a">análise de causa raiz</span> e escalonamento estruturado conforme <span class="hl-c">ITIL e SLA</span>. Na <span class="hl-g">FIAP</span>, estudo monitoramento e detecção de ameaças (SOC, SIEM, IDS/IPS), gestão de vulnerabilidades, hardening, modelagem de ameaças (MITRE ATT&amp;CK, STRIDE) e exploração de vulnerabilidades (Buffer Overflow, engenharia reversa).</p>
       <p class="out white">Meu objetivo é unir a experiência operacional em TI à Segurança da Informação, em SOC, Pentest, Segurança de Infraestrutura ou Suporte N2/Sênior.</p>
       <ul class="bullets">
         <li>Suporte N1/N2 em Windows, Linux e macOS</li>
         <li>Incidentes complexos, causa raiz e escalonamento para Redes e Desenvolvimento</li>
-        <li>Análise de tráfego e PCAP, detecção de C2 e exfiltração</li>
+        <li>Forense de logs Linux/Windows e análise de tráfego com Wireshark e TShark</li>
         <li>Documentação técnica e SOPs para melhoria contínua</li>
       </ul>
     </div></div>
@@ -195,39 +198,50 @@ footer{border-top:1px solid var(--border);padding:1.25rem 0;display:flex;flex-wr
     <div class="cmd-header"><span class="hl-g">$</span><span class="cmd-text">ls -la skills/</span><span class="cmd-comment"># competências técnicas</span></div>
     <div class="term-win">
       <div class="term-titlebar"><span class="hl-g">drwxr-xr-x &nbsp;soc_e_deteccao/</span></div>
-      <div class="term-body"><div class="tags"><span class="tag">Triagem de alertas</span><span class="tag">Resposta a incidentes</span><span class="tag">SIEM</span><span class="tag">EDR/XDR</span><span class="tag">SOAR</span><span class="tag">IDS/IPS</span><span class="tag">Wazuh</span><span class="tag">Snort</span><span class="tag">Suricata</span><span class="tag">Zeek</span><span class="tag">Sysmon</span><span class="tag">SIGMA</span><span class="tag">YARA</span><span class="tag">Threat Hunting</span><span class="tag">MISP / IOCs</span></div></div>
+      <div class="term-body"><div class="tags"><span class="tag">Monitoramento de segurança</span><span class="tag">Detecção e resposta a incidentes</span><span class="tag">SIEM</span><span class="tag">IDS/IPS</span><span class="tag">Wazuh</span><span class="tag">Snort</span><span class="tag">Suricata</span><span class="tag">Zeek</span><span class="tag">Firewall</span><span class="tag">Proxy</span><span class="tag">Regras SIGMA</span><span class="tag">Threat Modeling</span></div></div>
     </div>
     <div class="term-win">
       <div class="term-titlebar"><span class="hl-a">drwxr-xr-x &nbsp;vulnerabilidades_e_pentest/</span></div>
-      <div class="term-body"><div class="tags"><span class="tag">Nessus</span><span class="tag">OpenVAS</span><span class="tag">Acunetix</span><span class="tag">Burp Suite</span><span class="tag">Nmap</span><span class="tag">Wireshark</span><span class="tag">Scapy</span><span class="tag">DVWA</span><span class="tag">SQL Injection</span><span class="tag">XSS</span><span class="tag">IDOR</span><span class="tag">Buffer Overflow</span><span class="tag">Assembly x86</span><span class="tag">GDB</span></div></div>
+      <div class="term-body"><div class="tags"><span class="tag">Nessus</span><span class="tag">OpenVAS</span><span class="tag">Nmap</span><span class="tag">Priorização por CVSS</span><span class="tag">Hardening</span><span class="tag">Remediação</span><span class="tag">Wireshark</span><span class="tag">Scapy</span><span class="tag">Buffer Overflow</span><span class="tag">Engenharia reversa</span><span class="tag">Assembly x86</span><span class="tag">GDB</span><span class="tag">SQL Injection</span><span class="tag">XSS</span><span class="tag">Port Scan</span></div></div>
     </div>
     <div class="term-win">
       <div class="term-titlebar"><span class="hl-c">drwxr-xr-x &nbsp;redes_e_infraestrutura/</span></div>
-      <div class="term-body"><div class="tags"><span class="tag">TCP/IP</span><span class="tag">Modelo OSI</span><span class="tag">DNS</span><span class="tag">DHCP</span><span class="tag">VPN</span><span class="tag">Firewall</span><span class="tag">Proxy</span><span class="tag">SSH</span><span class="tag">TLS</span><span class="tag">Active Directory (GPO, LDAP, FSMO)</span><span class="tag">Entra ID · MFA · SSO</span><span class="tag">Microsoft 365</span><span class="tag">Windows Server</span><span class="tag">Hyper-V</span><span class="tag">VMware</span><span class="tag">Azure</span></div></div>
+      <div class="term-body"><div class="tags"><span class="tag">TCP/IP</span><span class="tag">Modelo OSI</span><span class="tag">DNS</span><span class="tag">DHCP</span><span class="tag">VPN</span><span class="tag">Segmentação</span><span class="tag">Análise de tráfego</span><span class="tag">SSH</span><span class="tag">HTTP/HTTPS</span><span class="tag">FTP</span><span class="tag">Active Directory (GPO, LDAP, FSMO)</span><span class="tag">Entra ID · MFA · SSO</span><span class="tag">Microsoft 365</span><span class="tag">Windows Server</span><span class="tag">Hyper-V</span><span class="tag">VMware</span><span class="tag">Azure</span></div></div>
     </div>
     <div class="term-win">
-      <div class="term-titlebar"><span class="hl-g">drwxr-xr-x &nbsp;sistemas_e_automacao/</span></div>
-      <div class="term-body"><div class="tags"><span class="tag">Linux (Debian)</span><span class="tag">Windows</span><span class="tag">macOS</span><span class="tag">Python</span><span class="tag">Bash</span><span class="tag">PowerShell</span><span class="tag">Git / GitHub</span><span class="tag">Excel (VBA, Power Query)</span><span class="tag">Power BI</span></div></div>
+      <div class="term-titlebar"><span class="hl-g">drwxr-xr-x &nbsp;sistemas_automacao_e_cripto/</span></div>
+      <div class="term-body"><div class="tags"><span class="tag">Linux (Debian)</span><span class="tag">Windows</span><span class="tag">macOS</span><span class="tag">Python (Socket, Requests, Scapy)</span><span class="tag">Bash</span><span class="tag">PowerShell</span><span class="tag">Git / GitHub</span><span class="tag">Criptografia simétrica e assimétrica</span><span class="tag">Funções hash</span><span class="tag">Esteganografia</span><span class="tag">Excel (VBA, Power Query)</span><span class="tag">Power BI</span></div></div>
     </div>
     <div class="term-win">
       <div class="term-titlebar"><span class="hl-a">drwxr-xr-x &nbsp;frameworks_e_normas/</span></div>
-      <div class="term-body"><div class="tags"><span class="tag">MITRE ATT&amp;CK</span><span class="tag">Cyber Kill Chain</span><span class="tag">STRIDE</span><span class="tag">ISO/IEC 27005</span><span class="tag">CVSS / CVE</span><span class="tag">CIS Benchmark</span><span class="tag">Zero Trust</span><span class="tag">OWASP Top 10</span><span class="tag">LGPD</span><span class="tag">ITIL / SLA</span></div></div>
+      <div class="term-body"><div class="tags"><span class="tag">MITRE ATT&amp;CK</span><span class="tag">Cyber Kill Chain</span><span class="tag">STRIDE</span><span class="tag">CIS Benchmark</span><span class="tag">CVSS / CVE</span><span class="tag">OWASP</span><span class="tag">Zero Trust</span><span class="tag">Tríade CID</span><span class="tag">Gestão de riscos</span><span class="tag">ITIL / SLA</span></div></div>
     </div>
   </section>
 
   <section id="projects">
-    <div class="cmd-header"><span class="hl-g">$</span><span class="cmd-text">ls labs/</span><span class="cmd-comment"># estudos de caso e laboratórios (FIAP)</span></div>
+    <div class="cmd-header"><span class="hl-g">$</span><span class="cmd-text">ls labs/</span><span class="cmd-comment"># laboratórios práticos (FIAP)</span></div>
     <div class="proj-grid">
-      <article class="proj"><h3>Análise de tráfego e PCAP</h3><p>Captura no Wireshark com filtros, identificando requisições HTTP/DNS/TLS suspeitas, comunicação maliciosa e persistência.</p><div class="tags"><span class="tag">Wireshark</span><span class="tag">PCAP</span></div></article>
-      <article class="proj"><h3>Detecção de C2 e exfiltração</h3><p>Técnicas de evasão (tunelamento DNS/ICMP/SSH/HTTPS, Fast-Flux, DGA) e indicadores de detecção.</p><div class="tags"><span class="tag">Zeek</span><span class="tag">Suricata</span><span class="tag">JA3</span></div></article>
-      <article class="proj"><h3>IDS/IPS, NSM e SIEM</h3><p>Regras de Snort, Suricata e Zeek e arquitetura do Wazuh: endpoints, logs e resposta ativa.</p><div class="tags"><span class="tag">Wazuh</span><span class="tag">Snort</span></div></article>
-      <article class="proj"><h3>Gestão de vulnerabilidades</h3><p>Casos com Nessus (CVE-2021-21985), OpenVAS, Acunetix e Burp Suite (IDOR), tratando falsos positivos e priorizando por CVSS.</p><div class="tags"><span class="tag">Nessus</span><span class="tag">CVSS</span><span class="tag">OWASP</span></div></article>
-      <article class="proj"><h3>Modelagem de ameaças</h3><p>STRIDE com diagramas de fluxo, ransomware mapeado no MITRE ATT&amp;CK e Kill Chain, regras SIGMA e playbooks RE&amp;CT.</p><div class="tags"><span class="tag">STRIDE</span><span class="tag">ATT&amp;CK</span></div></article>
-      <article class="proj"><h3>Malware e ransomware</h3><p>Análise de LockBit 3.0, Agent Tesla e Emotet, com controles como AppLocker, WDAC, ASR e backups imutáveis.</p><div class="tags"><span class="tag">LOLBins</span><span class="tag">Persistência</span></div></article>
-      <article class="proj"><h3>Buffer overflow (vulnserver)</h3><p>Análise com debugger e Assembly x86 para obter reverse shell, seguindo metodologia estruturada.</p><div class="tags"><span class="tag">GDB</span><span class="tag">x86</span></div></article>
-      <article class="proj"><h3>Hardening e infraestrutura</h3><p>CIS Benchmark em Linux (SSH, Apache, NGINX); AD, GPOs, DNS, DHCP, Hyper-V, Entra ID e Azure; script Python de port scan.</p><div class="tags"><span class="tag">CIS</span><span class="tag">Python</span><span class="tag">AD</span></div></article>
+      <article class="proj"><h3>Detecção e resposta a ameaças</h3><p>Arquitetura e integração de Wazuh, Snort, Suricata e Zeek, relacionando detecções ao MITRE ATT&amp;CK, Kill Chain e regras SIGMA.</p><div class="tags"><span class="tag">Wazuh</span><span class="tag">SIGMA</span></div></article>
+      <article class="proj"><h3>Gestão de vulnerabilidades</h3><p>Análise com Nessus e OpenVAS, classificando e priorizando riscos por CVSS e CVE em HTTP, FTP e SSH.</p><div class="tags"><span class="tag">Nessus</span><span class="tag">CVSS</span></div></article>
+      <article class="proj"><h3>Hardening de servidores Linux</h3><p>Fortalecimento baseado no CIS Benchmark, com configuração segura de SSH, Apache e NGINX.</p><div class="tags"><span class="tag">CIS</span><span class="tag">Linux</span></div></article>
+      <article class="proj"><h3>Buffer overflow (vulnserver)</h3><p>Análise do binário com debugger e Assembly x86 para obter reverse shell, com metodologia estruturada.</p><div class="tags"><span class="tag">GDB</span><span class="tag">x86</span></div></article>
+      <article class="proj"><h3>Python para segurança</h3><p>Scripts de port scan com sockets, manipulação de arquivos e criptografia.</p><div class="tags"><span class="tag">Python</span><span class="tag">Sockets</span></div></article>
+      <article class="proj"><h3>Windows Server e Cloud</h3><p>Active Directory, GPOs, DNS, DHCP, Hyper-V, Entra ID (MFA, SSO) e recursos no Azure.</p><div class="tags"><span class="tag">AD</span><span class="tag">Azure</span></div></article>
     </div>
     <!-- DICA: para cada lab, publique um repositório com a documentação e coloque o link no card. -->
+  </section>
+
+  <section id="ctf">
+    <div class="cmd-header"><span class="hl-g">$</span><span class="cmd-text">cat ctf.md</span><span class="cmd-comment"># CTFs e forense · Global Solutions FIAP</span></div>
+    <p class="out white">30 desafios resolvidos em dois relatórios (15 + 15), em Kali Linux. Evidências e relatórios completos sob solicitação.</p>
+    <div class="proj-grid">
+      <article class="proj"><h3>Forense Linux e logs</h3><p>auth.log (tentativas de SSH), apt/dpkg logs, regras iptables e arquivo passwd, com pipelines grep, awk, sort, uniq e sed.</p><div class="tags"><span class="tag">grep</span><span class="tag">awk</span><span class="tag">iptables</span></div></article>
+      <article class="proj"><h3>Forense Windows</h3><p>Eventos .evtx (criação de usuário, grupo administrativo) e correlação de processos suspeitos com conexões do netstat.</p><div class="tags"><span class="tag">.evtx</span><span class="tag">netstat</span></div></article>
+      <article class="proj"><h3>Tráfego e redes</h3><p>Wireshark e TShark: retransmissões, ACK duplicado, POST suspeito em PCAP, latência DHCP e beacons 802.11 (Evil Twin).</p><div class="tags"><span class="tag">TShark</span><span class="tag">Scapy</span><span class="tag">802.11</span></div></article>
+      <article class="proj"><h3>Subnetting e VLSM</h3><p>Endereço de rede, broadcast e primeiro host válido, e divisão de sub-redes por setor, validada com ipcalc.</p><div class="tags"><span class="tag">VLSM</span><span class="tag">ipcalc</span></div></article>
+      <article class="proj"><h3>Criptografia e ofuscação</h3><p>ROT13, César, Base64 e hexadecimal, quebra de hash SHA-1 com John the Ripper e esteganografia por cor de pixel.</p><div class="tags"><span class="tag">John</span><span class="tag">Base64</span><span class="tag">xxd</span></div></article>
+      <article class="proj"><h3>Engenharia reversa e hardware</h3><p>strings em executável .NET, extração de firmware, dump de EEPROM e log UART.</p><div class="tags"><span class="tag">Firmware</span><span class="tag">EEPROM</span><span class="tag">UART</span></div></article>
+    </div>
   </section>
 
   <section id="experience">
@@ -249,24 +263,27 @@ footer{border-top:1px solid var(--border);padding:1.25rem 0;display:flex;flex-wr
   </section>
 
   <section id="education">
-    <div class="cmd-header"><span class="hl-g">$</span><span class="cmd-text">cat formacao.json</span><span class="cmd-comment"># formação e cursos</span></div>
+    <div class="cmd-header"><span class="hl-g">$</span><span class="cmd-text">cat formacao.json</span><span class="cmd-comment"># formação</span></div>
     <div class="term-win"><div class="term-body">
       <div class="out amber">## Formação acadêmica</div>
-      <p class="out white"><span class="hl-g">Graduação em Segurança Cibernética</span> — FIAP (EAD)<br><span style="color:var(--muted);font-size:12px">Fev/2026 – Fev/2028 (em andamento)</span></p>
-      <div class="out cyan" style="margin-top:1.25rem">## Cursos e certificações</div>
-      <ul class="bullets">
-        <li>Introdução à Cibersegurança — Cisco Networking Academy</li>
-        <li>Redes Intermediário e Linux Intermediário — Alura</li>
-        <li>Administração de Sistemas — LinkedIn Learning</li>
-        <li>Microsoft 365, Power BI Intermediário e Excel Avançado — Udemy</li>
-        <li>Excel Intermediário — Senai</li>
-      </ul>
+      <p class="out white"><span class="hl-g">Graduação em Segurança Cibernética</span> — FIAP (EAD)<br><span style="color:var(--muted);font-size:12px">Jan/2026 – Jan/2028 (em andamento)</span></p>
+      <p class="out" style="font-size:12.5px">Disciplinas: Redes e Segurança da Informação, Linux e Hardening, Windows Server e Entra ID, Python e Shell Script para Segurança, Assembly e Exploração de Memória, Metodologias de Ataque e Defesa, SOC e Threat Modeling.</p>
+      <div class="out cyan" style="margin-top:1.25rem">## Em andamento</div>
+      <ul class="bullets"><li>Introdução à Cibersegurança — Cisco Networking Academy</li></ul>
       <div class="out amber" style="margin-top:1.25rem">## Idiomas</div>
-      <ul class="bullets">
-        <li>Português: nativo</li>
-        <li>Inglês: técnico (leitura de documentação), conversação em andamento</li>
-      </ul>
+      <ul class="bullets"><li>Português: nativo</li><li>Inglês: técnico (leitura de documentação), conversação em andamento</li></ul>
+      <p class="out" style="margin-top:1rem;font-size:12px">Certificados concluídos: veja a seção <a class="hl-c" href="#certs">./certificados</a>.</p>
     </div></div>
+  </section>
+
+  <section id="certs">
+    <div class="cmd-header"><span class="hl-g">$</span><span class="cmd-text">ls certificados/</span><span class="cmd-comment"># comprovantes em PDF</span></div>
+    <div class="term-win" style="overflow-x:auto">
+      <table class="skill-table">
+        <thead><tr><th>Certificação</th><th>Instituição</th><th>Data · carga</th><th>Ver</th></tr></thead>
+        <tbody><tr><td>Redes Wi-Fi: criando uma rede sem fio de modo seguro</td><td>Alura</td><td>21/07/2026 · 6h</td><td><a class="hl-c" href="docs/alura-redes-wifi.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td></tr><tr><td>Redes: implementando roteamento, DNS e IPv6</td><td>Alura</td><td>14/07/2026 · 8h</td><td><a class="hl-c" href="docs/alura-redes-roteamento-dns-ipv6.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td></tr><tr><td>Linux: diretórios, arquivos, permissões e processos</td><td>Alura</td><td>10/07/2026 · 8h</td><td><a class="hl-c" href="docs/alura-linux.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td></tr><tr><td>Qualificação Profissional em Cibersegurança</td><td>FIAP</td><td>30/06/2026</td><td><a class="hl-c" href="docs/fiap-qualificacao-ciberseguranca.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td></tr><tr><td>Redes: projeto com VLANs, políticas de acesso e internet</td><td>Alura</td><td>19/06/2026 · 8h</td><td><a class="hl-c" href="docs/alura-redes-vlans.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td></tr><tr><td>Vencedor: Global Solution Space Connect 2026</td><td>FIAP</td><td>25/05/2026 · 4h</td><td><a class="hl-c" href="docs/fiap-global-solution-space-connect-2026.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td></tr><tr><td>Redes: dos conceitos iniciais à criação de uma intranet</td><td>Alura</td><td>28/04/2026 · 12h</td><td><a class="hl-c" href="docs/alura-redes-intranet.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td></tr><tr><td>Career Essentials in System Administration</td><td>Microsoft · LinkedIn Learning</td><td>24/04/2026 · 5h05</td><td><a class="hl-c" href="docs/microsoft-linkedin-system-administration.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td></tr><tr><td>Troubleshooting IT Remote Administration</td><td>LinkedIn Learning · CompTIA</td><td>22/05/2025 · 3 CEUs</td><td><a class="hl-c" href="docs/linkedin-remote-admin-troubleshooting.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td></tr><tr><td>Cisco CCNA (200-301) Cert Prep 3: Security, Automation</td><td>LinkedIn Learning</td><td>22/04/2025 · 1h13</td><td><a class="hl-c" href="docs/linkedin-ccna-3.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td></tr><tr><td>Cisco CCNA (200-301) Cert Prep 2: IP Connectivity</td><td>LinkedIn Learning</td><td>21/04/2025 · 1h22</td><td><a class="hl-c" href="docs/linkedin-ccna-2.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td></tr><tr><td>Cisco CCNA (200-301) Cert Prep 1: Network Fundamentals</td><td>LinkedIn Learning</td><td>18/04/2025 · 1h59</td><td><a class="hl-c" href="docs/linkedin-ccna-1.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td></tr><tr><td>Windows 11 for IT Support: Advanced Troubleshooting</td><td>LinkedIn Learning</td><td>13/04/2025 · 1h34</td><td><a class="hl-c" href="docs/linkedin-windows11-troubleshooting.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td></tr><tr><td>Excel completo: do básico ao avançado</td><td>Udemy</td><td>21/08/2024 · 28h30</td><td><a class="hl-c" href="docs/udemy-excel-basico-avancado.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td></tr><tr><td>Excel Básico</td><td>SENAI</td><td>02/2022 · 80h</td><td><a class="hl-c" href="docs/senai-excel-basico.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td></tr></tbody>
+      </table>
+    </div>
   </section>
 
   <section id="contact">
